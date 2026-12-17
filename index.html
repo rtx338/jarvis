@@ -12,7 +12,7 @@ header{padding:14px;text-align:center;font-size:20px;background:#111a2e}
 .me{align-self:flex-end;background:#2563eb}
 .bot{align-self:flex-start;background:#1e293b}
 form{display:flex;gap:8px;padding:10px}
-input{flex:1;padding:12px;border-radius:20px;border:0;font-size:16px}
+input{flex:1;min-width:0;padding:12px;border-radius:20px;border:0;font-size:16px}
 button{padding:0 18px;border-radius:20px;border:0;background:#22d3ee}
 </style>
 </head>
@@ -24,7 +24,7 @@ button{padding:0 18px;border-radius:20px;border:0;background:#22d3ee}
 <button>Send</button>
 </form>
 <script>
-const SERVER = https://holy-dream-6407.aanita1017.workers.dev
+const SERVER = "https://holy-dream-6407.aanita1017.workers.dev";
 const chat = document.getElementById("chat");
 const box = document.getElementById("box");
 const history = [];
@@ -46,7 +46,6 @@ document.getElementById("form").onsubmit = async (e) => {
   if (!text) return;
   box.value = "";
   show(text, "me");
-  if (!SERVER) return show("My brain is not connected yet.", "bot");
   history.push({ role: "user", text });
   const wait = show("...", "bot");
   try {
